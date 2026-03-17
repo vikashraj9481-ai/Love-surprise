@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+}
+
+h1 {
+  margin-top: 20%;
+  font-size: 3em;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#startBtn {
+  background: #ff4b5c;
+  color: white;
+}
+
+#typing {
+  font-size: 1.5em;
+  margin-top: 20px;
+}
+
+#proposal {
+  display: none;
+  margin-top: 15%;
+  font-size: 2em;
+}
+
+#yes {
+  background: green;
+  color: white;
+}
+
+#no {
+  background: red;
+  color: white;
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(100vh); opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  color: yellow;
+  font-size: 15px;
+  animation: sparkle 3s linear infinite;
+}
+
+@keyframes sparkle {
+  0% {opacity: 1;}
+  100% {opacity: 0; transform: scale(2);}
+}
+
+/* Couple animation */
+.couple {
+  position: absolute;
+  font-size: 30px;
+  animation: moveCouple 10s linear infinite;
+}
+
+@keyframes moveCouple {
+  0% {left: -10%;}
+  100% {left: 110%;}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Hey My Love ❤️</h1>
+<button id="startBtn" onclick="startLove()">Click Me 💌</button>
+
+<div id="typing"></div>
+
+<div id="proposal">
+  💖 Will You Be Mine Forever? 💍 <br><br>
+  <button id="yes" onclick="yesClicked()">YES ❤️</button>
+  <button id="no" onmouseover="moveNo()">NO 😜</button>
+</div>
+
+<!-- Optional Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function startLove() {
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("title").innerHTML = "Something special... ❤️";
+
+  document.getElementById("music").play();
+
+  createHearts();
+  createSparkles();
+  createCouples();
+  typeText();
+}
+
+/* Hearts */
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+  },200);
+}
+
+/* Sparkles */
+function createSparkles() {
+  setInterval(() => {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerHTML = "✨";
+    s.style.left = Math.random()*100 + "vw";
+    s.style.top = Math.random()*100 + "vh";
+    document.body.appendChild(s);
+
+    setTimeout(()=>s.remove(),3000);
+  },300);
+}
+
+/* Couple emojis */
+function createCouples() {
+  setInterval(() => {
+    let c = document.createElement("div");
+    c.className = "couple";
+    c.innerHTML = "👫 💑";
+    c.style.top = Math.random()*80 + "vh";
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),10000);
+  },2000);
+}
+
+/* Typing effect */
+function typeText() {
+  let text = "From the moment I met you, my life became beautiful... 💖";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 50);
+    } else {
+      setTimeout(showProposal, 2000);
+    }
+  }
+  typing();
+}
+
+/* Show proposal */
+function showProposal() {
+  document.getElementById("title").style.display = "none";
+  document.getElementById("typing").style.display = "none";
+  document.getElementById("proposal").style.display = "block";
+}
+
+/* YES click */
+function yesClicked() {
+  document.body.innerHTML = "<h1>Yayyy! 💖 I Love You Forever ❤️</h1>";
+}
+
+/* NO button runs away */
+function moveNo() {
+  let btn = document.getElementById("no");
+  btn.style.left = Math.random()*80 + "vw";
+  btn.style.top = Math.random()*80 + "vh";
+}
+</script>
+
+</body>
+</html>
